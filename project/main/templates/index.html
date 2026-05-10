@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Bosh sahifa{% endblock %}
+
+{% block content %}
+
+<div class="text-center mb-5">
+    <h1 class="fw-bold text-dark">Kurslar</h1>
+    <p class="text-muted">Kurs bo'yicha studentlarni ko'ring</p>
+
+    <div class="d-flex justify-content-center flex-wrap gap-2 mt-4">
+        <a href="{% url 'home' %}"
+           class="btn {% if not selected_course %}btn-dark{% else %}btn-outline-dark{% endif %} px-4 rounded-pill">
+            Barchasi
+        </a>
+
+        {% for course in courses %}
+        <a href="{% url 'course_filter' course.id %}"
+           class="btn {% if selected_course.id == course.id %}btn-dark{% else %}btn-outline-dark{% endif %} px-4 rounded-pill">
+            {{ course.name }}
+        </a>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for student in students %}
+    <div class="col-md-6 col-lg-4 col-xl-3">
+        <div class="card h-100 border-0 shadow rounded-4 overflow-hidden student-card">
+
+            <div class="card-body text-center">
+                <h5 class="fw-bold">{{ student.first_name }} {{ student.last_name }}</h5>
+                <span class="badge bg-dark mb-2">{{ student.course.name }}</span>
+
+                <a href="{% url 'student_detail' student.id %}" class="btn btn-outline-dark w-100 rounded-pill mt-3">
+                    Batafsil →
+                </a>
+            </div>
+
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+        <h4 class="text-muted">Studentlar topilmadi</h4>
+    </div>
+    {% endfor %}
+</div>
+
+<style>
+    .student-card {
+        transition: 0.3s ease;
+    }
+
+    .student-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+</style>
+
+{% endblock %}
